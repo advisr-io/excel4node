@@ -80,6 +80,13 @@ test('Add Comment to cell', (t) => {
     let cell = ws.cell(1, 1).comment('My test comment');
     let ref = cell.excelRefs[0];
     t.ok(ws.comments[ref].comment === 'My test comment');
+    t.ok(
+        /^\{[0-9A-F]{8}-[0-9A-F]{4}-4[0-9A-F]{3}-[89AB][0-9A-F]{3}-[0-9A-F]{12}\}$/.test(ws.comments[ref].uuid),
+        'Comment uuid is a braced, uppercase v4 GUID'
+    );
+    let otherWs = wb.addWorksheet('other');
+    otherWs.cell(1, 1).comment('Another comment');
+    t.notEqual(otherWs.comments[ref].uuid, ws.comments[ref].uuid, 'Each comment gets its own uuid');
     ws.generateCommentsXML().then((XML) => {
         let doc = new DOMParser().parseFromString(XML);
         let testComment = doc.getElementsByTagName('commentList')[0];

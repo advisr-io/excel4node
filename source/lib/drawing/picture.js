@@ -1,6 +1,7 @@
 const Drawing = require('./drawing.js');
+const fs = require('fs');
 const path = require('path');
-const imgsz = require('image-size');
+const { imageSize } = require('image-size');
 const mime = require('mime');
 const uniqueId = require('lodash.uniqueid');
 
@@ -41,7 +42,8 @@ class Picture extends Drawing {
             opts.name || uniqueId('image-') :
             opts.name || path.basename(this.imagePath);
 
-        const size = imgsz(this.imagePath || this.image);
+        // image-size 2 only sizes bytes synchronously, so read a path ourselves
+        const size = imageSize(this.image || fs.readFileSync(this.imagePath));
 
         this._pxWidth = size.width;
         this._pxHeight = size.height;

@@ -3,7 +3,7 @@
   "version": "1.8.2",
   "description": "Library to create Formatted Excel Files.",
   "engines": {
-    "node": ">=14.0.0"
+    "node": ">=22.0.0"
   },
   "keywords": [
     "excel",
@@ -38,7 +38,7 @@
   },
   "dependencies": {
     "deepmerge": "^4.2.2",
-    "image-size": "^1.0.2",
+    "image-size": "^2.4.0",
     "jszip": "^3.10.0",
     "lodash.get": "^4.4.2",
     "lodash.isequal": "^4.5.0",
@@ -46,20 +46,19 @@
     "lodash.reduce": "^4.6.0",
     "lodash.uniqueid": "^4.0.1",
     "mime": "^3.0.0",
-    "uuid": "^9.0.0",
     "xmlbuilder": "^15.1.1"
   },
   "devDependencies": {
     "@babel/cli": "^7.18.9",
     "@babel/preset-env": "^7.18.9",
     "@babel/register": "^7.18.9",
+    "@xmldom/xmldom": "^0.8.2",
     "babel-plugin-istanbul": "^6.1.1",
     "jsdoc": "^4.0.2",
     "nyc": "^15.0.0",
     "source-map-support": "^0.5.21",
     "tape": "^5.5.3",
     "tape-promise": "^4.0.0",
-    "@xmldom/xmldom": "^0.8.2",
     "xpath.js": "^1.1.0"
   },
   "nyc": {
