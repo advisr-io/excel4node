@@ -423,3 +423,21 @@ test('Reuse existing styles', (t) => {
 
     t.end();
 });
+
+test('Reuse styles whose options differ only in key order or defaults', (t) => {
+    const wb = new xl.Workbook();
+    const initialCount = wb.styles.length;
+
+    const first = wb.createStyle({ font: { bold: true, size: 12 } });
+    const sameOptions = wb.createStyle({ font: { bold: true, size: 12 } });
+    const reordered = wb.createStyle({ font: { size: 12, bold: true } });
+
+    t.equal(sameOptions, first, 'Identical options return the cached style');
+    t.equal(reordered, first, 'Options in a different key order resolve to the same style');
+    t.equal(wb.styles.length, initialCount + 1, 'Only one new style is added to the workbook');
+
+    const reorderedAgain = wb.createStyle({ font: { size: 12, bold: true } });
+    t.equal(reorderedAgain, first, 'The reordered options are cached as well');
+    t.equal(wb.styles.length, initialCount + 1, 'Still only one new style');
+    t.end();
+});
