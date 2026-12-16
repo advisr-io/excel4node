@@ -11,6 +11,14 @@
 * Upgrade image-size from 1.x to 2.x, which fixes the image-size denial-of-service advisories affecting versions up to 2.0.2
 * Remove the uuid dependency (affected by an advisory below 11.1.1); comment GUIDs now come from Node's built-in `crypto.randomUUID()`
 
+### Bug Fixes:
+
+* Write `drawing` before `legacyDrawing`, and `headerFooter` before page breaks, so Excel opens worksheets that combine comments with images or page breaks with headers/footers, thanks [Guichaguri](https://github.com/Guichaguri) ([#98](https://github.com/advisr-io/excel4node/pull/98))
+
+### Enhancements:
+
+* Faster `createStyle` when the same style options are applied to many cells (~3.5x in a 350,000-cell benchmark), thanks [jjensenbloom](https://github.com/jjensenbloom) ([#101](https://github.com/advisr-io/excel4node/pull/101))
+
 ### Other:
 
 * Run CI on the `main` branch (it was still targeting `master`) against Node 22 and 24
