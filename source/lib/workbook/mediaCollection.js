@@ -7,7 +7,7 @@ class MediaCollection {
 
     add(item) {
         if (typeof item === 'string') {
-            fs.accessSync(item, fs.R_OK);
+            fs.accessSync(item, fs.constants.R_OK);
         }
 
         this.items.push(item);
