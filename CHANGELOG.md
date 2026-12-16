@@ -1,5 +1,20 @@
 # Changelog
 
+## Unreleased (2.0.0)
+
+### Breaking Changes:
+
+* Requires Node.js 22 or newer (was 14). image-size 2.1+ requires Node 22, and Node 18 and 20 are end-of-life.
+
+### Security:
+
+* Upgrade image-size from 1.x to 2.x, which fixes the image-size denial-of-service advisories affecting versions up to 2.0.2
+* Remove the uuid dependency (affected by an advisory below 11.1.1); comment GUIDs now come from Node's built-in `crypto.randomUUID()`
+
+### Other:
+
+* Run CI on the `main` branch (it was still targeting `master`) against Node 22 and 24
+
 ## [1.8.2](https://github.com/advisr-io/excel4node/compare/v1.8.1...v1.8.2) (2023-05-02)
 
 ### Bug Fixes:

@@ -57,6 +57,22 @@ test('Test adding images', (t) => {
 
     let pics = ws.drawingCollection.drawings;
     t.ok(pics[0] instanceof Picture && pics[1] instanceof Picture && pics[2] instanceof Picture, '3 new picture successfully created');
+
+    t.deepEqual(
+        [pics[0]._pxWidth, pics[0]._pxHeight, pics[0].extension, pics[0].contentType],
+        [479, 319, 'jpg', 'image/jpeg'],
+        'JPEG added by path is sized and typed from the file'
+    );
+    t.deepEqual(
+        [pics[1]._pxWidth, pics[1]._pxHeight, pics[1].extension, pics[1].contentType],
+        [577, 67, 'png', 'image/png'],
+        'PNG added by path is sized and typed from the file'
+    );
+    t.deepEqual(
+        [pics[2]._pxWidth, pics[2]._pxHeight, pics[2].extension, pics[2].contentType],
+        [577, 67, 'png', 'image/png'],
+        'PNG added from a buffer is sized and typed from its contents'
+    );
     
     try {
         ws.addImage({
