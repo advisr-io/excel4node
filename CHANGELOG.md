@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased (2.0.0)
+## [2.0.0](https://github.com/advisr-io/excel4node/compare/v1.8.2...v2.0.0) (2026-12-16)
 
 ### Breaking Changes:
 
@@ -21,6 +21,7 @@
 
 ### Other:
 
+* Build with Babel 8. The published `distribution/` now uses native classes and arrow functions instead of ES5 ([#109](https://github.com/advisr-io/excel4node/pull/109))
 * Run CI on the `main` branch (it was still targeting `master`) against Node 22 and 24
 
 ## [1.8.2](https://github.com/advisr-io/excel4node/compare/v1.8.1...v1.8.2) (2023-05-02)
