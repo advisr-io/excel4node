@@ -531,8 +531,8 @@ let sheetXML = (ws) => {
         .then(_addPrintOptions)
         .then(_addPageMargins)
         .then(_addPageSetup)
-        .then(_addPageBreaks)
         .then(_addHeaderFooter)
+        .then(_addPageBreaks)
         .then(_addDrawing)
         .then(_addLegacyDrawing)
         .then((promiseObj) => {
