@@ -93,6 +93,7 @@ class Workbook {
         this.sharedStringLookup = new Map();
         this.styles = [];
         this.stylesLookup = new Map();
+        this.stylesByOptionsLookup = new Map();
         this.dxfCollection = new DXFCollection(this);
         this.mediaCollection = new MediaCollection();
         this.definedNameCollection = new DefinedNameCollection();
@@ -238,15 +239,24 @@ class Workbook {
      * @returns {Style}
      */
     createStyle(opts) {
+        // Fast path: building a Style is slow, so look up the options as given first
+        const optionsLookupKey = JSON.stringify(opts);
+        const cachedStyle = this.stylesByOptionsLookup.get(optionsLookupKey);
+        if (cachedStyle) {
+            return cachedStyle;
+        }
+
+        // Options that differ only in key order or defaults normalize to the same style
         const thisStyle = new Style(this, opts);
         const lookupKey = JSON.stringify(thisStyle.toObject());
-
-        // Use existing style if one exists
-        if (this.stylesLookup.get(lookupKey)) {
-            return this.stylesLookup.get(lookupKey);
+        const existingStyle = this.stylesLookup.get(lookupKey);
+        if (existingStyle) {
+            this.stylesByOptionsLookup.set(optionsLookupKey, existingStyle);
+            return existingStyle;
         }
 
         this.stylesLookup.set(lookupKey, thisStyle);
+        this.stylesByOptionsLookup.set(optionsLookupKey, thisStyle);
         const index = this.styles.push(thisStyle) - 1;
         this.styles[index].ids.cellXfs = index;
         return this.styles[index];
