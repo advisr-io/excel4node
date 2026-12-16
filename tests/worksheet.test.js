@@ -460,3 +460,30 @@ test('Check worksheet addPageBreak behavior', (t) => {
         });
 
 });
+test('Worksheet children follow the CT_Worksheet sequence when comments and images are combined', (t) => {
+    const path = require('path');
+    let wb = new xl.Workbook();
+    let ws = wb.addWorksheet('test', {
+        pageSetup: { orientation: 'landscape' },
+        headerFooter: { oddHeader: 'Header' },
+    });
+    ws.cell(1, 1).string('commented').comment('A comment');
+    ws.addPageBreak('row', 5);
+    ws.addImage({
+        path: path.resolve(__dirname, '../sampleFiles/logo.png'),
+        type: 'picture',
+        position: { type: 'oneCellAnchor', from: { col: 3, colOff: 0, row: 3, rowOff: 0 } },
+    });
+
+    // ECMA-376 §18.3.1.99: these elements must appear in this relative order
+    const expectedOrder = ['pageMargins', 'pageSetup', 'headerFooter', 'rowBreaks', 'drawing', 'legacyDrawing'];
+
+    return ws.generateXML().then((XML) => {
+        let doc = new DOMParser().parseFromString(XML);
+        let childNames = Array.from(doc.documentElement.childNodes)
+            .map((node) => node.nodeName)
+            .filter((name) => expectedOrder.includes(name));
+        t.deepEqual(childNames, expectedOrder, 'drawing precedes legacyDrawing, and both follow page setup elements');
+        t.end();
+    });
+});
