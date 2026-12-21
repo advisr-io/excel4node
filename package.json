@@ -53,7 +53,7 @@
     "@babel/core": "^8.1.8",
     "@babel/preset-env": "^8.1.5",
     "@babel/register": "^8.1.8",
-    "@xmldom/xmldom": "^0.8.2",
+    "@xmldom/xmldom": "^0.9.12",
     "babel-plugin-istanbul": "^8.0.0",
     "jsdoc": "^4.0.2",
     "nyc": "^18.0.0",
